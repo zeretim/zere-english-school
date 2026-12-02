@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Zere English School — Онлайн-школа английского</title>
+  <style>
+    :root {
+      --bg: #faf7ff;
+      --card: #ffffff;
+      --primary: #6d28d9;
+      --primary-hover: #5b21b6;
+      --primary-light: #ede9fe;
+      --text: #1f1635;
+      --muted: #5b5271;
+      --border: #e9e3f5;
+      --tg: #24A1DE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f3e8ff 0%, #faf7ff 40%, #ffffff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* Уведомление для встроенного браузера TikTok */
+    .tiktok-banner {
+      display: none;
+      background: #1f1635;
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      box-shadow: 0 8px 20px rgba(31, 22, 53, 0.18);
+    }
+    .tiktok-banner b {
+      color: #c4b5fd;
+    }
+
+    .header {
+      text-align: center;
+      padding: 12px 8px 20px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #c084fc);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.25);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Главные кнопки */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(109, 40, 217, 0.28);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid #d8b4fe;
+    }
+
+    .format-box {
+      background: var(--primary-light);
+      color: #4c1d95;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 22px 4px 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(31, 22, 53, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .price-list {
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price-label {
+      color: var(--muted);
+    }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Модальное окно-подсказка для TikTok */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 12, 34, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .modal h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .copy-box {
+      background: #f3e8ff;
+      color: #4c1d95;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      user-select: all;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Подсказка, которая видна только если открыто внутри TikTok -->
+    <div id="tiktokBanner" class="tiktok-banner">
+      💡 <b>Открыли из TikTok?</b> Если Telegram не открылся автоматически, нажмите <b>«•••»</b> в правом верхнем углу и выберите <b>«Открыть в браузере»</b>.
+    </div>
+
+    <div class="header">
+      <div class="avatar">Z</div>
+      <h1>Zere English School</h1>
+      <p>Заговорите на английском уверенно и без страха 💜</p>
+    </div>
+
+    <!-- Главные кнопки перехода в бота и к менеджеру -->
+    <div class="cta-group">
+      <a href="https://t.me/zereenglishbot?start=tiktok" id="botBtn" class="btn btn-primary" onclick="openTelegram(event, 'zereenglishbot', 'tiktok')">
+        <span>🤖 Подобрать формат в Telegram-боте</span>
+      </a>
+      <a href="https://t.me/zere_timerlanova" class="btn btn-secondary" onclick="openManager(event, 'zere_timerlanova')">
+        <span>💬 Написать менеджеру лично</span>
+      </a>
+    </div>
+
+    <div class="format-box">
+      📚 <b>Как проходят занятия на всех курсах:</b><br/>
+      2 урока по 1 часу + 1 Speaking club в группе в неделю; каждый месяц мини-тест и разбор ошибок.
+    </div>
+
+    <div class="section-title">Наши программы и цены</div>
+
+    <!-- Общий английский A1-B2 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Общий английский</span>
+        <span class="badge">Уровни A1 – B2</span>
+      </div>
+      <div class="card-desc">
+        • <b>A1 «Заговорите за 4 мес»:</b> с нуля до общения в поездках и кафе.<br/>
+        • <b>A2 «Увереннее за 6 мес»:</b> рассказывать об опыте и планах, понимать видео.<br/>
+        • <b>B1 «Свободно за 8 мес»:</b> аргументировать мнение, смотреть фильмы и подкасты.<br/>
+        • <b>B2 «Уверенно и точно»:</b> для работы, учёбы и переезда.
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <span class="price-label">Индивидуально:</span>
+          <span class="price-val">56 000 тг/мес • 11 500 ₽</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">Мини-группа (3–5 чел):</span>
+          <span class="price-val">32 000 тг/мес • 7 000 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IELTS -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Индивидуальная подготовка к IELTS 🎯</span>
+        <span class="badge">Преподаватели 7.5+</span>
+      </div>
+      <div class="card-desc">
+        Полностью индивидуальный формат: программа подстраивается под ваш уровень, слабые места, целевой балл и дату экзамена.<br/><br/>
+        <b>Что входит:</b><br/>
+        ✅ Диагностика уровня и персональный план подготовки<br/>
+        ✅ Все 4 секции: Listening, Reading, Writing, Speaking<br/>
+        ✅ Проверка Writing и Speaking по критериям IELTS<br/>
+        ✅ Пробные тесты с подробным разбором<br/><br/>
+        ⏳ <b>Длительность курса:</b> 2 месяца (16 занятий, по 2 в неделю)
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <span class="price-label">Весь 2-месячный курс:</span>
+          <span class="price-val">112 000 ₸ • 23 000 ₽</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">✨ Пробное занятие (1 час):</span>
+          <span class="price-val">4 000 ₸ • 900 ₽</span>
+        </div>
+      </div>
+      <div class="card-desc" style="margin-top: 10px; margin-bottom: 0; font-size: 13px; background: #faf7ff; padding: 10px 12px; border-radius: 12px;">
+        <b>Что будет на пробном занятии (1 час):</b><br/>
+        🔹 Знакомимся с преподавателем, обсуждаем цель и дату экзамена<br/>
+        🔹 Определяем текущий уровень (короткое задание по Speaking и Writing)<br/>
+        🔹 Разбираем сильные и слабые стороны и составляем план подготовки
+      </div>
+    </div>
+
+    <!-- Занятия с Зере -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Занятия лично с Зере</span>
+        <span class="badge badge-gold">👑 2 места в месяц</span>
+      </div>
+      <div class="card-desc">
+        Персональный план под вашу цель, разбор речи и обратная связь после каждого занятия напрямую у автора метода. (1 час 2 раза в неделю + Speaking club).
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <span class="price-label">Индивидуально:</span>
+          <span class="price-val">88 000 тг/мес • 17 000 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Диагностика -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Диагностика уровня (1 час)</span>
+        <span class="badge">Не знаете уровень?</span>
+      </div>
+      <div class="card-desc">
+        Точно определим ваш уровень, подсветим точки роста и составим пошаговый план обучения.
+      </div>
+      <div class="price-list">
+        <div class="price-row">
+          <span class="price-label">Стоимость (1 час):</span>
+          <span class="price-val">3 500 тг • 800 ₽</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-group" style="margin-top: 20px;">
+      <a href="https://t.me/zereenglishbot?start=tiktok" class="btn btn-primary" onclick="openTelegram(event, 'zereenglishbot', 'tiktok')">
+        <span>✨ Записаться через Telegram-бота</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      Zere English School © 2026
+    </div>
+  </div>
+
+  <!-- Всплывающее окно на случай блокировки браузером TikTok -->
+  <div id="tiktokModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Переход в Telegram 💜</h3>
+      <p>Встроенный браузер TikTok иногда не пускает напрямую в приложения. Нажмите <b>«•••»</b> в правом верхнем углу экрана и выберите <b>«Открыть в браузере»</b>, либо скопируйте ник бота:</p>
+      <div class="copy-box" id="copyText">@zereenglishbot</div>
+      <button class="btn btn-primary" onclick="copyBotName()" id="copyBtn" style="margin-bottom: 8px;">Скопировать @zereenglishbot</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    // Определяем источник из адресной строки (?src=inst или по умолчанию tiktok)
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("src") || "tiktok";
+    const ua = navigator.userAgent || "";
+    const isTikTok = /TikTok|Bytedance|musical_ly/i.test(ua);
+
+    if (isTikTok) {
+      document.getElementById("tiktokBanner").style.display = "block";
+    }
+
+    function openTelegram(e, botName, defaultStart) {
+      const startParam = source || defaultStart;
+      const webUrl = `https://t.me/${botName}?start=${startParam}`;
+
+      if (isTikTok) {
+        e.preventDefault();
+        // Пробуем открыть и параллельно показываем удобную подсказку с копированием в 1 клик
+        window.location.href = `https://${botName}.t.me?start=${startParam}`;
+        setTimeout(() => {
+          document.getElementById("tiktokModal").style.display = "flex";
+        }, 600);
+      } else {
+        e.currentTarget.href = webUrl;
+      }
+    }
+
+    function openManager(e, username) {
+      if (isTikTok) {
+        e.preventDefault();
+        window.location.href = `https://${username}.t.me`;
+        setTimeout(() => {
+          document.getElementById("copyText").innerText = "@" + username;
+          document.getElementById("copyBtn").innerText = "Скопировать @" + username;
+          document.getElementById("tiktokModal").style.display = "flex";
+        }, 600);
+      }
+    }
+
+    function copyBotName() {
+      const text = document.getElementById("copyText").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyBtn").innerText = "✅ Скопировано! Вставьте в поиск Telegram";
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("tiktokModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
