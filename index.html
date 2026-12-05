@@ -28,7 +28,7 @@
       background: linear-gradient(180deg, #f3e8ff 0%, #faf7ff 40%, #ffffff 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 96px;
       line-height: 1.45;
     }
 
@@ -256,6 +256,115 @@
       color: var(--muted);
       margin-top: 28px;
     }
+
+    /* Короткие факты о формате */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .fact {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .fact b {
+      display: block;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    /* Раскрывающиеся программы */
+    .prog {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(31, 22, 53, 0.04);
+      overflow: hidden;
+    }
+    .prog[open] {
+      border-color: #d8b4fe;
+    }
+    .prog summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .prog summary::-webkit-details-marker { display: none; }
+    .prog-icon {
+      font-size: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .prog-main { flex: 1; min-width: 0; }
+    .prog-title { font-size: 16px; font-weight: 800; }
+    .prog-sub { font-size: 13px; color: var(--muted); }
+    .prog-price { font-size: 13.5px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .chev {
+      color: var(--primary);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+    .prog[open] .chev { transform: rotate(180deg); }
+    .prog-body {
+      padding: 0 16px 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .prog-body p { margin-bottom: 10px; }
+    .level {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .level-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .level b { color: var(--text); }
+    .checks { list-style: none; margin: 0 0 10px; }
+    .checks li { padding: 3px 0; }
+
+    /* Нижняя закреплённая кнопка */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      transform: translateY(110%);
+      transition: transform 0.25s ease;
+    }
+    .sticky-cta.show { transform: translateY(0); }
+    .sticky-cta .btn { max-width: 460px; margin: 0 auto; padding: 14px; }
   </style>
 </head>
 <body>
@@ -272,7 +381,7 @@
     </div>
 
     <!-- Главные кнопки перехода в бота и к менеджеру -->
-    <div class="cta-group">
+    <div class="cta-group" id="heroCta">
       <a href="https://t.me/zereenglishbot?start=tiktok" id="botBtn" class="btn btn-primary" onclick="openTelegram(event, 'zereenglishbot', 'tiktok')">
         <span>🤖 Подобрать формат в Telegram-боте</span>
       </a>
@@ -284,117 +393,106 @@
       </a>
     </div>
 
-    <div class="format-box">
-      📚 <b>Как проходят занятия на всех курсах:</b><br/>
-      2 урока по 1 часу + 1 Speaking club в группе в неделю; каждый месяц мини-тест и разбор ошибок.
+    <!-- Коротко о формате -->
+    <div class="facts">
+      <div class="fact"><b>2 × 60 мин</b>уроки в неделю</div>
+      <div class="fact"><b>Speaking club</b>раз в неделю</div>
+      <div class="fact"><b>Мини-тест</b>каждый месяц</div>
     </div>
 
-    <div class="section-title">Наши программы и цены</div>
+    <div class="section-title">Выберите программу</div>
 
-    <!-- Общий английский A1-B2 -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Общий английский</span>
-        <span class="badge">Уровни A1 – B2</span>
-      </div>
-      <div class="card-desc">
-        • <b>A1 «Заговорите за 4 мес»:</b> с нуля до общения в поездках и кафе.<br/>
-        • <b>A2 «Увереннее за 6 мес»:</b> рассказывать об опыте и планах, понимать видео.<br/>
-        • <b>B1 «Свободно за 8 мес»:</b> аргументировать мнение, смотреть фильмы и подкасты.<br/>
-        • <b>B2 «Уверенно и точно»:</b> для работы, учёбы и переезда.
-      </div>
-      <div class="price-list">
-        <div class="price-row">
-          <span class="price-label">Индивидуально:</span>
-          <span class="price-val">56 000 тг/мес • 11 500 ₽</span>
+    <!-- Общий английский -->
+    <details class="prog">
+      <summary>
+        <div class="prog-icon">💬</div>
+        <div class="prog-main">
+          <div class="prog-title">Общий английский</div>
+          <div class="prog-sub">Уровни A1–B2 · индивидуально или в мини-группе</div>
+          <div class="prog-price">от 32 000 ₸ · 7 000 ₽ в месяц</div>
         </div>
-        <div class="price-row">
-          <span class="price-label">Мини-группа (3–5 чел):</span>
-          <span class="price-val">32 000 тг/мес • 7 000 ₽</span>
+        <span class="chev">⌄</span>
+      </summary>
+      <div class="prog-body">
+        <div class="level"><span class="level-tag">A1</span><div><b>Заговорите за 4 мес.</b> С нуля до общения в поездках и кафе.</div></div>
+        <div class="level"><span class="level-tag">A2</span><div><b>Увереннее за 6 мес.</b> Рассказываете об опыте и планах, понимаете видео.</div></div>
+        <div class="level"><span class="level-tag">B1</span><div><b>Свободно за 8 мес.</b> Аргументируете мнение, смотрите фильмы и подкасты.</div></div>
+        <div class="level"><span class="level-tag">B2</span><div><b>Уверенно и точно.</b> Для работы, учёбы и переезда.</div></div>
+        <div class="price-list">
+          <div class="price-row"><span class="price-label">Мини-группа (3–5 чел.)</span><span class="price-val">32 000 ₸ · 7 000 ₽</span></div>
+          <div class="price-row"><span class="price-label">Индивидуально</span><span class="price-val">56 000 ₸ · 11 500 ₽</span></div>
         </div>
       </div>
-    </div>
+    </details>
 
     <!-- IELTS -->
+    <details class="prog">
+      <summary>
+        <div class="prog-icon">🎯</div>
+        <div class="prog-main">
+          <div class="prog-title">Подготовка к IELTS</div>
+          <div class="prog-sub">Индивидуально · преподаватели с баллом 7.5+</div>
+          <div class="prog-price">112 000 ₸ · 23 000 ₽ за 2 месяца</div>
+        </div>
+        <span class="chev">⌄</span>
+      </summary>
+      <div class="prog-body">
+        <p>Программа под ваш уровень, слабые места, целевой балл и дату экзамена. 16 занятий, по 2 в неделю.</p>
+        <ul class="checks">
+          <li>✅ Диагностика и персональный план</li>
+          <li>✅ Все 4 секции: Listening, Reading, Writing, Speaking</li>
+          <li>✅ Проверка Writing и Speaking по критериям IELTS</li>
+          <li>✅ Пробные тесты с разбором</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Лично с Зере -->
+    <details class="prog">
+      <summary>
+        <div class="prog-icon">👑</div>
+        <div class="prog-main">
+          <div class="prog-title">Лично с Зере</div>
+          <div class="prog-sub">Только 2 места в месяц</div>
+          <div class="prog-price">88 000 ₸ · 17 000 ₽ в месяц</div>
+        </div>
+        <span class="chev">⌄</span>
+      </summary>
+      <div class="prog-body">
+        <p>Занятия напрямую с автором метода: персональный план под вашу цель, разбор речи и обратная связь после каждого урока. 2 занятия в неделю по часу + Speaking club.</p>
+      </div>
+    </details>
+
+    <!-- Пробное занятие -->
+    <div class="section-title">Начните с пробного занятия</div>
     <div class="card">
-      <div class="card-header">
-        <span class="card-title">Индивидуальная подготовка к IELTS 🎯</span>
-        <span class="badge">Преподаватели 7.5+</span>
-      </div>
-      <div class="card-desc">
-        Полностью индивидуальный формат: программа подстраивается под ваш уровень, слабые места, целевой балл и дату экзамена.<br/><br/>
-        <b>Что входит:</b><br/>
-        ✅ Диагностика уровня и персональный план подготовки<br/>
-        ✅ Все 4 секции: Listening, Reading, Writing, Speaking<br/>
-        ✅ Проверка Writing и Speaking по критериям IELTS<br/>
-        ✅ Пробные тесты с подробным разбором<br/><br/>
-        ⏳ <b>Длительность курса:</b> 2 месяца (16 занятий, по 2 в неделю)
-      </div>
+      <ul class="checks" style="font-size: 14px; color: var(--muted);">
+        <li>🔹 Определим ваш уровень и цель</li>
+        <li>🔹 Подберём формат и нагрузку</li>
+        <li>🔹 Покажем, как проходят наши уроки</li>
+      </ul>
       <div class="price-list">
-        <div class="price-row">
-          <span class="price-label">Весь 2-месячный курс:</span>
-          <span class="price-val">112 000 ₸ • 23 000 ₽</span>
-        </div>
-        <div class="price-row">
-          <span class="price-label">✨ Пробное занятие (1 час):</span>
-          <span class="price-val">4 000 ₸ • 900 ₽</span>
-        </div>
-      </div>
-      <div class="card-desc" style="margin-top: 10px; margin-bottom: 0; font-size: 13px; background: #faf7ff; padding: 10px 12px; border-radius: 12px;">
-        <b>Что будет на пробном занятии (1 час):</b><br/>
-        🔹 Знакомимся с преподавателем, обсуждаем цель и дату экзамена<br/>
-        🔹 Определяем текущий уровень (короткое задание по Speaking и Writing)<br/>
-        🔹 Разбираем сильные и слабые стороны и составляем план подготовки
+        <div class="price-row"><span class="price-label">Общий английский, 1 час</span><span class="price-val">3 500 ₸ · 800 ₽</span></div>
+        <div class="price-row"><span class="price-label">IELTS, 1 час</span><span class="price-val">4 000 ₸ · 900 ₽</span></div>
       </div>
     </div>
 
-    <!-- Занятия с Зере -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Занятия лично с Зере</span>
-        <span class="badge badge-gold">👑 2 места в месяц</span>
-      </div>
-      <div class="card-desc">
-        Персональный план под вашу цель, разбор речи и обратная связь после каждого занятия напрямую у автора метода. (1 час 2 раза в неделю + Speaking club).
-      </div>
-      <div class="price-list">
-        <div class="price-row">
-          <span class="price-label">Индивидуально:</span>
-          <span class="price-val">88 000 тг/мес • 17 000 ₽</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Пробный урок -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Пробное занятие</span>
-        <span class="badge">1 час</span>
-      </div>
-      <div class="card-desc">
-        Пробное занятие: вы познакомитесь с преподавателем и почувствуете наш подход на практике.<br/><br/>
-        <b>За 1 час на уроке мы:</b><br/>
-        🔹 определим ваш уровень и разберём цели<br/>
-        🔹 Подберём комфортную нагрузку и интенсивность занятий<br/>
-        🔹 Обсудим индивидуальную программу обучения
-      </div>
-      <div class="price-list">
-        <div class="price-row">
-          <span class="price-label">Стоимость урока :</span>
-          <span class="price-val">3 500 тг • 800 ₽</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cta-group" style="margin-top: 20px;">
+    <div class="cta-group" style="margin-top: 16px;">
       <a href="https://t.me/zereenglishbot?start=tiktok" class="btn btn-primary" onclick="openTelegram(event, 'zereenglishbot', 'tiktok')">
-        <span>✨ Записаться через Telegram-бота</span>
+        <span>✨ Записаться на пробное</span>
       </a>
     </div>
 
     <div class="footer">
       Zere English School © 2026
     </div>
+  </div>
+
+  <!-- Кнопка внизу экрана, появляется после прокрутки -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="https://t.me/zereenglishbot?start=tiktok" class="btn btn-primary" onclick="openTelegram(event, 'zereenglishbot', 'tiktok')">
+      <span>✨ Записаться на пробное</span>
+    </a>
   </div>
 
   <!-- Всплывающее окно на случай блокировки браузером TikTok -->
@@ -445,6 +543,15 @@
           document.getElementById("tiktokModal").style.display = "flex";
         }, 600);
       }
+    }
+
+    // Показываем нижнюю кнопку, когда верхние кнопки ушли с экрана
+    const heroCta = document.getElementById("heroCta");
+    const stickyCta = document.getElementById("stickyCta");
+    if ("IntersectionObserver" in window && heroCta) {
+      new IntersectionObserver(([entry]) => {
+        stickyCta.classList.toggle("show", !entry.isIntersecting);
+      }).observe(heroCta);
     }
 
     function copyBotName() {
