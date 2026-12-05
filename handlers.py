@@ -172,10 +172,11 @@ async def notify_admin_and_save(
     lines.append(f"🕒 <b>Время:</b> {now_str}")
     admin_text = "\n".join(lines)
 
-    try:
-        await bot.send_message(chat_id=config.admin_id, text=admin_text)
-    except Exception as e:
-        logging.error(f"Не удалось отправить уведомление ADMIN_ID ({config.admin_id}): {e}")
+    for admin_id in config.admin_ids:
+        try:
+            await bot.send_message(chat_id=admin_id, text=admin_text)
+        except Exception as e:
+            logging.error(f"Не удалось отправить уведомление ADMIN_ID ({admin_id}): {e}")
 
 
 def cancel_reminder(user_id: int) -> None:
