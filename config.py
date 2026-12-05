@@ -10,6 +10,7 @@ load_dotenv()
 class Config:
     bot_token: str
     admin_id: int
+    admin_ids: list
     manager_username: str
     reminder_delay_seconds: int
 
@@ -25,14 +26,17 @@ def load_config() -> Config:
 
     if not bot_token:
         raise ValueError("Ошибка: BOT_TOKEN не указан в файле .env")
-    if not admin_id_raw or not admin_id_raw.lstrip("-").isdigit():
-        raise ValueError("Ошибка: ADMIN_ID должен быть числом в файле .env")
+    # ADMIN_ID может содержать несколько ID через запятую: заявки получат все
+    admin_ids = [x.strip() for x in admin_id_raw.split(",") if x.strip()]
+    if not admin_ids or not all(x.lstrip("-").isdigit() for x in admin_ids):
+        raise ValueError("Ошибка: ADMIN_ID должен быть числом (или числами через запятую) в файле .env")
     if not manager_username:
         raise ValueError("Ошибка: MANAGER_USERNAME не указан в файле .env")
 
     return Config(
         bot_token=bot_token,
-        admin_id=int(admin_id_raw),
+        admin_id=int(admin_ids[0]),
+        admin_ids=[int(x) for x in admin_ids],
         manager_username=manager_username,
         reminder_delay_seconds=int(reminder_hours * 3600),
     )
