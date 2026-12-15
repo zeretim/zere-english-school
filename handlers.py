@@ -457,3 +457,34 @@ async def cb_booking_action(callback: CallbackQuery, state: FSMContext) -> None:
         reply_markup=build_kb([], include_nav=True),
     )
     await safe_answer_cb(callback)
+
+
+# ================= ЛЮБОЕ СООБЩЕНИЕ, НАПИСАННОЕ ВРУЧНУЮ → МЕНЕДЖЕРУ =================
+# Этот обработчик должен стоять последним: он ловит всё, что не поймали кнопки и квиз.
+@router.message()
+async def forward_any_message_to_manager(message: Message, state: FSMContext) -> None:
+    """Пересылает менеджеру любое сообщение, которое человек написал боту сам (текст, голосовое, фото)."""
+    user = message.from_user
+    if user is None or user.id in config.admin_ids:
+        return
+
+    username = f"@{user.username}" if user.username else "без username"
+    source = user_sources.get(user.id, "Прямой переход")
+    header = (
+        f"✉️ Сообщение в бота\n"
+        f"От: {user.full_name} ({username})\n"
+        f"ID: {user.id} · Источник: {source}"
+    )
+
+    for admin_id in config.admin_ids:
+        try:
+            await message.bot.send_message(chat_id=admin_id, text=header, parse_mode=None)
+            await message.forward(chat_id=admin_id)
+        except Exception as e:
+            logging.error(f"Не удалось переслать сообщение менеджеру ({admin_id}): {e}")
+
+    await message.answer(
+        "Спасибо! Передали ваше сообщение менеджеру, она напишет вам в Telegram. "
+        "Если удобнее, напишите ей напрямую по кнопке ниже.",
+        reply_markup=get_manager_link_kb(),
+    )
