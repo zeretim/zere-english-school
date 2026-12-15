@@ -382,6 +382,36 @@
     }
     .sticky-cta.show { transform: translateY(0); }
     .sticky-cta .btn { max-width: 460px; margin: 0 auto; padding: 14px; }
+
+    /* Фото основателя: выходит за край круга */
+    .portrait {
+      position: relative;
+      width: 176px;
+      height: 200px;
+      margin: 0 auto 14px;
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #f3e8ff 0%, #d8b4fe 55%, #a78bfa 100%);
+      box-shadow: 0 14px 34px rgba(109, 40, 217, 0.28);
+    }
+    .portrait img {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 176px;
+      height: 200px;
+      object-fit: cover;
+      object-position: center top;
+      clip-path: inset(0 0 0 0 round 0 0 88px 88px);
+      filter: drop-shadow(0 6px 10px rgba(31, 22, 53, 0.18));
+    }
   </style>
 </head>
 <body>
@@ -392,7 +422,9 @@
     </div>
 
     <div class="header">
-      <img class="avatar-photo" src="zere-photo.jpg" alt="Зере — основатель Zere English School" width="104" height="104" />
+      <div class="portrait">
+        <img src="zere-cut.webp" alt="Зере Тимерланова — основатель Zere English School" width="300" height="300" />
+      </div>
       <div class="founder">Зере Тимерланова · основатель школы</div>
       <h1>Zere English School</h1>
       <p>Заговорите на английском уверенно и без страха 💜</p>
