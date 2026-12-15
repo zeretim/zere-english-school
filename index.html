@@ -412,6 +412,21 @@
       clip-path: inset(0 0 0 0 round 0 0 88px 88px);
       filter: drop-shadow(0 6px 10px rgba(31, 22, 53, 0.18));
     }
+
+    /* Цены: каждая опция отдельной плашкой */
+    .opts { display: grid; gap: 8px; margin-top: 12px; }
+    .opt {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .opt-name { font-size: 13px; color: var(--muted); }
+    .opt-price { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .opt-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .opt-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .pay-note { font-size: 13px; color: var(--muted); text-align: center; margin: 14px 0 0; }
   </style>
 </head>
 <body>
@@ -458,19 +473,25 @@
         <div class="prog-icon">💬</div>
         <div class="prog-main">
           <div class="prog-title">Общий английский</div>
-          <div class="prog-sub">Уровни A1–B2 · индивидуально или в мини-группе</div>
-          <div class="prog-price">от 32 000 ₸ · 7 000 ₽ в месяц</div>
+          <div class="prog-sub">A1–B2 · группа или индивидуально</div>
+          <div class="prog-price">от 32 000 ₸ · 7 000 ₽ / мес</div>
         </div>
         <span class="chev">⌄</span>
       </summary>
       <div class="prog-body">
-        <div class="level"><span class="level-tag">A1</span><div><b>Заговорите за 4 мес.</b> С нуля до общения в поездках и кафе.</div></div>
-        <div class="level"><span class="level-tag">A2</span><div><b>Увереннее за 6 мес.</b> Рассказываете об опыте и планах, понимаете видео.</div></div>
-        <div class="level"><span class="level-tag">B1</span><div><b>Свободно за 8 мес.</b> Аргументируете мнение, смотрите фильмы и подкасты.</div></div>
-        <div class="level"><span class="level-tag">B2</span><div><b>Уверенно и точно.</b> Для работы, учёбы и переезда.</div></div>
-        <div class="price-list">
-          <div class="price-row"><span class="price-label">Мини-группа (3–5 чел.)</span><span class="price-val">32 000 ₸ · 7 000 ₽</span></div>
-          <div class="price-row"><span class="price-label">Индивидуально</span><span class="price-val">56 000 ₸ · 11 500 ₽</span></div>
+        <div class="level"><span class="level-tag">A1</span><div><b>4 месяца.</b> С нуля до общения в поездках</div></div>
+        <div class="level"><span class="level-tag">A2</span><div><b>6 месяцев.</b> Говорите о планах и опыте</div></div>
+        <div class="level"><span class="level-tag">B1</span><div><b>8 месяцев.</b> Спорите, смотрите фильмы</div></div>
+        <div class="level"><span class="level-tag">B2</span><div><b>По уровню.</b> Работа, учёба, переезд</div></div>
+        <div class="opts">
+          <div class="opt">
+            <div class="opt-name">Мини-группа · 3–5 человек</div>
+            <div class="opt-price">32 000 ₸ · 7 000 ₽ <span>/ мес</span></div>
+          </div>
+          <div class="opt">
+            <div class="opt-name">Индивидуально</div>
+            <div class="opt-price">56 000 ₸ · 11 500 ₽ <span>/ мес</span></div>
+          </div>
         </div>
       </div>
     </details>
@@ -481,24 +502,31 @@
         <div class="prog-icon">🎯</div>
         <div class="prog-main">
           <div class="prog-title">Подготовка к IELTS</div>
-          <div class="prog-sub">Индивидуально или в мини-группе · преподаватели с IELTS 7.5+</div>
-          <div class="prog-price">от 84 000 ₸ · 16 200 ₽ за курс</div>
+          <div class="prog-sub">2 месяца · группа или индивидуально</div>
+          <div class="prog-price">от 84 000 ₸ · 16 200 ₽ / курс</div>
         </div>
         <span class="chev">⌄</span>
       </summary>
       <div class="prog-body">
-        <p>Программа под ваш уровень, слабые места, целевой балл и дату экзамена. 16 занятий за 2 месяца, 2 урока в неделю. Старт с уровня B1+.</p>
         <ul class="checks">
-          <li>✅ Диагностика и персональный план</li>
-          <li>✅ Все 4 секции: Listening, Reading, Writing, Speaking</li>
-          <li>✅ Проверка Writing и Speaking по критериям IELTS</li>
+          <li>✅ 16 занятий, 2 урока в неделю</li>
+          <li>✅ Старт с B1+, преподаватели с IELTS 7.5+</li>
+          <li>✅ Все 4 секции, проверка Writing и Speaking</li>
           <li>✅ Пробные тесты с разбором</li>
         </ul>
-        <div class="price-list">
-          <div class="price-row"><span class="price-label">Мини-группа (3–4 чел.), урок 1,5 часа</span><span class="price-val">84 000 ₸ · 16 200 ₽ за курс</span></div>
-          <div class="price-row"><span class="price-label">Индивидуально, урок 1 час</span><span class="price-val">136 000 ₸ · 26 200 ₽ за курс</span></div>
+        <div class="opts">
+          <div class="opt">
+            <div class="opt-name">Мини-группа · 3–4 человека · урок 1,5 ч</div>
+            <div class="opt-price">84 000 ₸ · 16 200 ₽ <span>/ курс</span></div>
+            <div class="opt-note">42 000 ₸ · 8 100 ₽ в месяц</div>
+          </div>
+          <div class="opt">
+            <div class="opt-name">Индивидуально · урок 1 ч</div>
+            <div class="opt-price">136 000 ₸ · 26 200 ₽ <span>/ курс</span></div>
+            <div class="opt-note">68 000 ₸ · 13 100 ₽ в месяц</div>
+          </div>
         </div>
-        <p style="font-size: 13px; color: var(--muted); margin-top: 10px;">В месяц: мини-группа 42 000 ₸ · 8 100 ₽, индивидуально 68 000 ₸ · 13 100 ₽. Группа стартует, когда наберутся минимум 3 человека.</p>
+        <div class="note">Группа стартует от 3 человек</div>
       </div>
     </details>
 
@@ -509,28 +537,45 @@
         <div class="prog-main">
           <div class="prog-title">Лично с Зере</div>
           <div class="prog-sub">Индивидуально с автором метода</div>
-          <div class="prog-price">88 000 ₸ · 17 000 ₽ в месяц</div>
+          <div class="prog-price">88 000 ₸ · 17 000 ₽ / мес</div>
         </div>
         <span class="chev">⌄</span>
       </summary>
       <div class="prog-body">
-        <p>Занятия напрямую с автором метода: персональный план под вашу цель, разбор речи и обратная связь после каждого урока. 2 занятия в неделю по часу + Speaking club.</p>
+        <ul class="checks">
+          <li>✅ 2 урока в неделю по 1 часу</li>
+          <li>✅ Speaking club раз в неделю</li>
+          <li>✅ Персональный план под вашу цель</li>
+          <li>✅ Разбор речи после каждого урока</li>
+        </ul>
+        <div class="opts">
+          <div class="opt">
+            <div class="opt-name">Индивидуально с Зере</div>
+            <div class="opt-price">88 000 ₸ · 17 000 ₽ <span>/ мес</span></div>
+          </div>
+        </div>
       </div>
     </details>
 
-    <p style="font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0;">🌍 Оплатить можно из Казахстана, России и других стран — менеджер подскажет удобный способ.</p>
+    <p class="pay-note">🌍 Оплата из Казахстана, России и других стран</p>
 
     <!-- Пробное занятие -->
-    <div class="section-title">Начните с пробного занятия</div>
+    <div class="section-title">Начните с пробного урока</div>
     <div class="card">
-      <ul class="checks" style="font-size: 14px; color: var(--muted);">
-        <li>🔹 Определим ваш уровень и цель</li>
-        <li>🔹 Подберём формат и нагрузку</li>
-        <li>🔹 Покажем, как проходят наши уроки</li>
+      <ul class="checks">
+        <li>✅ Определим уровень и цель</li>
+        <li>✅ Подберём формат</li>
+        <li>✅ Покажем, как проходят уроки</li>
       </ul>
-      <div class="price-list">
-        <div class="price-row"><span class="price-label">Общий английский, 1 час</span><span class="price-val">3 500 ₸ · 800 ₽</span></div>
-        <div class="price-row"><span class="price-label">IELTS, 1 час</span><span class="price-val">4 000 ₸ · 900 ₽</span></div>
+      <div class="opts">
+        <div class="opt">
+          <div class="opt-name">Общий английский · 1 час</div>
+          <div class="opt-price">3 500 ₸ · 800 ₽</div>
+        </div>
+        <div class="opt">
+          <div class="opt-name">IELTS · 1 час</div>
+          <div class="opt-price">4 000 ₸ · 900 ₽</div>
+        </div>
       </div>
     </div>
 
